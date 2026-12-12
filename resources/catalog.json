@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 2026112501,
-  "publishedAt": "2026-11-25T05:27:13.716Z",
+  "revision": 2026121201,
+  "publishedAt": "2026-12-12T12:49:31Z",
   "pools": [
     {
       "gameId": "endfield",
@@ -747,7 +747,7 @@
       "gameId": "endfield",
       "key": "endfield-administrator-thank-you-20261119",
       "kind": "event",
-      "title": "致管理员的谢礼",
+      "title": "特别答谢·致管理员的谢礼",
       "version": "穿越甚大蘑境与你相逢",
       "startsAt": "2026-11-19T00:00:00+08:00",
       "endsOn": "2027-01-07",
@@ -755,6 +755,19 @@
       "region": "CN",
       "platforms": [],
       "description": "版本结束前创建角色并解锁邮箱，可收到嵌晶玉×3000邮件，邮件有效期30天；这是邮件赠礼。具体结束时刻以正式维护公告为准。"
+    },
+    {
+      "gameId": "endfield",
+      "key": "endfield-administrator-thank-you-20261212",
+      "kind": "event",
+      "title": "感恩答谢·致管理员的谢礼",
+      "version": "穿越甚大蘑境与你相逢",
+      "startsAt": "2026-12-12T12:00:00+08:00",
+      "endsOn": "2027-01-07",
+      "url": "https://endfield.hypergryph.com/news/3899",
+      "region": "CN",
+      "platforms": [],
+      "description": "12月12日至14日每天12:00发一封邮件，每封含嵌晶玉×1000，共3000。下次版本维护前创建角色并解锁邮箱即可领取，每封邮件有效期30天。发放截止时间以维护公告为准。"
     },
     {
       "gameId": "endfield",

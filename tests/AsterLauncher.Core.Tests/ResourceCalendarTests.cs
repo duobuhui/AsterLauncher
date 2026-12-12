@@ -298,6 +298,30 @@ public sealed class ResourceCalendarTests
         Assert.Empty(catalog.Codes);
     }
 
+    [Fact]
+    public void DecemberGiftIsSeparateFromNovemberAndKeepsTheMailSchedule()
+    {
+        var catalog = ResourceUpdateService.Parse(File.ReadAllBytes(Path.Combine(Fixture, "catalog.json")));
+        Assert.True(catalog.Revision >= 2026121201);
+        var gift = Assert.Single(catalog.Announcements, a => a.Key == "endfield-administrator-thank-you-20261212");
+        var previous = Assert.Single(catalog.Announcements, a => a.Key == "endfield-administrator-thank-you-20261119");
+        Assert.NotEqual(previous.Title, gift.Title);
+        Assert.Equal("https://endfield.hypergryph.com/news/3899", gift.Url);
+        var start = DateTimeOffset.Parse("2026-12-12T12:00:00+08:00");
+        Assert.Equal(start, gift.StartsAt);
+        Assert.Contains("12月12日至14日", gift.Description);
+        Assert.Contains("1000", gift.Description);
+        Assert.Contains("3000", gift.Description);
+        Assert.Contains("30天", gift.Description);
+        Assert.DoesNotContain(catalog.Codes, code => code.Source == gift.Url);
+
+        ResourceCalendarEntry EntryAt(DateTimeOffset when) => Assert.Single(
+            ResourceScheduleProjector.Build(catalog, "endfield", when).Entries, entry => entry.Key == "announcement:" + gift.Key);
+        Assert.True(EntryAt(start.AddSeconds(-1)).IsUpcoming);
+        Assert.True(EntryAt(start).IsActive);
+        Assert.True(EntryAt(start.AddDays(3)).IsActive);
+    }
+
     private sealed class FeedHandler : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
